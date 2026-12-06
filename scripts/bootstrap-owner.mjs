@@ -7,6 +7,9 @@
 import pg from "pg";
 import { parseOwnerIds } from "./owner-ids.mjs";
 
+/**
+ * @param {any} client
+ */
 export async function bootstrapOwners(client) {
   const owners = parseOwnerIds(process.env.GROUP_OWNER_IDS);
   if (owners.length === 0) {
@@ -32,6 +35,13 @@ export async function bootstrapOwners(client) {
         console.log(`[bootstrap] promoted ${owner.provider}:${owner.accountId}`);
       }
     }
+  }
+  if (promoted > 0) {
+    await client.query(
+      `update setup_state
+       set claimed = true, claimed_at = coalesce(claimed_at, now())
+       where id = true and claimed = false`,
+    );
   }
   if (!promoted) console.log("[bootstrap] no matching accounts yet.");
   return promoted;

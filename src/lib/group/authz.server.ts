@@ -56,10 +56,18 @@ export async function ensureProfileForUserId(userId: string): Promise<void> {
 export async function setupPreviewAuth(): Promise<void> {
   if (!isConfirmedPreview()) return;
   const db = await getSql();
-  await db`
+  const updated = await db<{ user_id: string }>`
     update profiles set role = 'admin'
     where user_id in (
       select "userId" from "account" where "providerId" = ${"grok-gate"}
     )
+    returning user_id
   `;
+  if (updated.length > 0) {
+    await db`
+      update setup_state
+      set claimed = true, claimed_at = coalesce(claimed_at, now())
+      where id = true and claimed = false
+    `;
+  }
 }

@@ -14,6 +14,7 @@ import { Route as ChatRouteImport } from './routes/chat'
 import { Route as KalenderRouteImport } from './routes/kalender'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NyheterRouteImport } from './routes/nyheter'
+import { Route as OppsettRouteImport } from './routes/oppsett'
 import { Route as KalenderIndexRouteImport } from './routes/kalender.index'
 import { Route as KalenderIdRouteImport } from './routes/kalender.$id'
 import { Route as LedelseIndexRouteImport } from './routes/ledelse.index'
@@ -49,6 +50,11 @@ const LoginRoute = LoginRouteImport.update({
 const NyheterRoute = NyheterRouteImport.update({
   id: '/nyheter',
   path: '/nyheter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OppsettRoute = OppsettRouteImport.update({
+  id: '/oppsett',
+  path: '/oppsett',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KalenderIndexRoute = KalenderIndexRouteImport.update({
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/kalender': typeof KalenderRouteWithChildren
   '/login': typeof LoginRoute
   '/nyheter': typeof NyheterRoute
+  '/oppsett': typeof OppsettRoute
   '/kalender/$id': typeof KalenderIdRoute
   '/ledelse/arrangementer': typeof LedelseArrangementerRoute
   '/ledelse/forside': typeof LedelseForsideRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/chat': typeof ChatRoute
   '/login': typeof LoginRoute
   '/nyheter': typeof NyheterRoute
+  '/oppsett': typeof OppsettRoute
   '/kalender/$id': typeof KalenderIdRoute
   '/ledelse/arrangementer': typeof LedelseArrangementerRoute
   '/ledelse/forside': typeof LedelseForsideRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/kalender': typeof KalenderRouteWithChildren
   '/login': typeof LoginRoute
   '/nyheter': typeof NyheterRoute
+  '/oppsett': typeof OppsettRoute
   '/kalender/$id': typeof KalenderIdRoute
   '/ledelse/arrangementer': typeof LedelseArrangementerRoute
   '/ledelse/forside': typeof LedelseForsideRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/kalender'
     | '/login'
     | '/nyheter'
+    | '/oppsett'
     | '/kalender/$id'
     | '/ledelse/arrangementer'
     | '/ledelse/forside'
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/login'
     | '/nyheter'
+    | '/oppsett'
     | '/kalender/$id'
     | '/ledelse/arrangementer'
     | '/ledelse/forside'
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/kalender'
     | '/login'
     | '/nyheter'
+    | '/oppsett'
     | '/kalender/$id'
     | '/ledelse/arrangementer'
     | '/ledelse/forside'
@@ -223,6 +235,7 @@ export interface RootRouteChildren {
   KalenderRoute: typeof KalenderRouteWithChildren
   LoginRoute: typeof LoginRoute
   NyheterRoute: typeof NyheterRoute
+  OppsettRoute: typeof OppsettRoute
   LedelseArrangementerRoute: typeof LedelseArrangementerRoute
   LedelseForsideRoute: typeof LedelseForsideRoute
   LedelseNyheterRoute: typeof LedelseNyheterRoute
@@ -269,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/nyheter'
       fullPath: '/nyheter'
       preLoaderRoute: typeof NyheterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oppsett': {
+      id: '/oppsett'
+      path: '/oppsett'
+      fullPath: '/oppsett'
+      preLoaderRoute: typeof OppsettRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kalender/': {
@@ -371,6 +391,7 @@ const rootRouteChildren: RootRouteChildren = {
   KalenderRoute: KalenderRouteWithChildren,
   LoginRoute: LoginRoute,
   NyheterRoute: NyheterRoute,
+  OppsettRoute: OppsettRoute,
   LedelseArrangementerRoute: LedelseArrangementerRoute,
   LedelseForsideRoute: LedelseForsideRoute,
   LedelseNyheterRoute: LedelseNyheterRoute,

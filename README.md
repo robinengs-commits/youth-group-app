@@ -18,8 +18,10 @@ The user interface text is in Norwegian (bokmål).
 - **Calendar** (`/kalender`): upcoming events with details and RSVPs.
 - **Leader area** (`/ledelse`): manage the front page, news, events,
   resources (links and files), roles and access.
-- **Roles and access**: new accounts start as *pending*; admins approve them
-  and assign roles (for example helper, guide, leader, admin).
+- **Roles and access**: new accounts start as *pending*. The first
+  administrator claims that role with a setup code (see First-time setup).
+  Admins then approve others and assign roles (for example helper, guide,
+  leader, admin).
 - **Team chat** for signed-in leaders.
 - **Installable PWA with web push**: notifications when news is published or
   an open event is added.
@@ -66,6 +68,19 @@ migrations itself, including the sample content. Create an account on
 `node scripts/bootstrap-owner.mjs` against your database, or change the role in
 the `profiles` table.
 
+## First-time setup
+
+The person who installs the app can become the first administrator by signing
+in and opening `/oppsett`. They enter a setup code that the installer chose
+and stored in the server-only environment variable `SETUP_CODE`. The code is
+never sent to the browser. If `SETUP_CODE` is unset or empty, setup is off.
+
+Setup stays open only until that first administrator is claimed. After that,
+`/oppsett` stays closed, even if every administrator is later removed.
+
+`GROUP_OWNER_IDS` and `node scripts/bootstrap-owner.mjs` remain the other way
+to promote a known account.
+
 ## Environment variables
 
 All variables are listed in `.env.example`. Never commit a real `.env`.
@@ -79,6 +94,7 @@ All variables are listed in `.env.example`. Never commit a real `.env`.
 | `GROK_AUTH_ISSUER`, `GROK_AUTH_CLIENT_ID`, `GROK_AUTH_CLIENT_SECRET` | Optional federated OIDC sign-in. |
 | `GROK_PREVIEW_CLIENT_SECRET` | Secret for the shared live-preview OAuth client. Only needed for hosted live previews. |
 | `GROUP_OWNER_IDS` | Comma-separated `provider:accountId` pairs promoted to admin by `scripts/bootstrap-owner.mjs`. |
+| `SETUP_CODE` | Server-only one-time code for the first administrator. Empty disables setup. |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Web push keys. Generated automatically when empty. |
 | `VAPID_SUBJECT` | Contact for push services, for example `mailto:admin@example.com`. |
 | `VITE_PUBLIC_HOSTNAME` | Public hostname, used for share cards and PWA metadata. |

@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { useMe } from "@/components/me";
 import { Button, LoadingBlock } from "@/components/ui";
 import { canEnter, canSee, type Perm } from "@/lib/group/access";
+import { setupAvailability } from "@/lib/group/setup.server";
 import type { Me } from "@/lib/group/types";
 
 const LINKS: { to: string; label: string; exact: boolean; perm: Perm }[] = [
@@ -82,6 +83,13 @@ function GuestPreview() {
 }
 
 function WaitScreen({ me, blocked }: { me: Me; blocked: boolean }) {
+  const [setupOpen, setSetupOpen] = useState(false);
+  useEffect(() => {
+    if (blocked) return;
+    setupAvailability()
+      .then((status) => setSetupOpen(status.open))
+      .catch(() => setSetupOpen(false));
+  }, [blocked]);
   return (
     <div className="mx-auto max-w-xl px-4 py-10">
       <p className="font-script text-3xl text-primary">ditt slagord her</p>
@@ -95,6 +103,13 @@ function WaitScreen({ me, blocked }: { me: Me; blocked: boolean }) {
         <span className="block font-bold text-ink">{me.name}</span>
         <span className="text-muted">{me.email}</span>
       </p>
+      {!blocked && setupOpen ? (
+        <p className="mt-4">
+          <Link to="/oppsett" className="font-bold text-primary underline">
+            Har du en oppsettskode? Fullfør førstegangsoppsettet.
+          </Link>
+        </p>
+      ) : null}
     </div>
   );
 }
