@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { PGlite } from "@electric-sql/pglite";
 import { bootstrapOwners } from "../../../scripts/bootstrap-owner.mjs";
-import { SETUP_MAX_FAILURES, claimSetup, isSetupClaimed, type SetupDb } from "./setup.ts";
+import { SETUP_GLOBAL_MAX_FAILURES, SETUP_LOCK_MS, SETUP_MAX_FAILURES, claimSetup, isSetupClaimed, isSetupOpen, type SetupDb } from "./setup.ts";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const CODE = "test-setup-code";
@@ -13,7 +13,7 @@ const ENV = { SETUP_CODE: CODE };
 async function migrate(pg: PGlite, skipSetup = false) {
   const names = (await readdir(`${root}/migrations`)).filter((name) => name.endsWith(".sql")).sort();
   for (const name of names) {
-    if (skipSetup && name.startsWith("0012_")) continue;
+    if (skipSetup && (name.startsWith("0012_") || name.startsWith("0013_"))) continue;
     await pg.exec(await readFile(`${root}/migrations/${name}`, "utf8"));
   }
 }
@@ -197,5 +197,102 @@ describe("first-admin setup", { concurrency: 1 }, () => {
       if (previous === undefined) delete process.env.GROUP_OWNER_IDS;
       else process.env.GROUP_OWNER_IDS = previous;
     }
+  });
+
+  it("keeps every parallel wrong guess and then locks the user", async () => {
+    const { db } = await fresh();
+    await addUser(db, "u1");
+    const burst = 30;
+    const results = await Promise.all(
+      Array.from({ length: burst }, () => claimSetup(db, "u1", "nope", ENV)),
+    );
+    assert.equal(results.some((result) => result.ok), false);
+    const attempts = await db.query<{ failures: number; locked_until: string | Date | null }>(
+      `select failures, locked_until from setup_attempts where user_id = 'u1'`,
+    );
+    const logged = await db.query<{ n: number }>(`select count(*)::int as n from setup_failures`);
+    const failures = Number(attempts[0]?.failures);
+    assert.equal(failures, burst);
+    assert.equal(failures, Number(logged[0]?.n));
+    assert.ok(attempts[0]?.locked_until);
+    const duringLock = await claimSetup(db, "u1", CODE, ENV);
+    assert.equal(duringLock.ok, false);
+    if (!duringLock.ok) assert.equal(duringLock.reason, "locked");
+    assert.equal(await roleOf(db, "u1"), "pending");
+    assert.equal(await isSetupClaimed(db), false);
+  });
+
+  it("starts the per-user count again after the lock expires", async () => {
+    const { db } = await fresh();
+    await addUser(db, "u1");
+    const start = new Date("2026-06-01T00:00:00.000Z");
+    for (let i = 0; i < SETUP_MAX_FAILURES; i += 1) {
+      await claimSetup(db, "u1", "nope", ENV, start);
+    }
+    const later = new Date(start.getTime() + SETUP_LOCK_MS + 1000);
+    const again = await claimSetup(db, "u1", "nope", ENV, later);
+    assert.equal(again.ok, false);
+    if (!again.ok) assert.equal(again.reason, "wrong");
+    const rows = await db.query<{ failures: number }>(
+      `select failures from setup_attempts where user_id = 'u1'`,
+    );
+    assert.equal(Number(rows[0]?.failures), 1);
+  });
+
+  it("treats a short SETUP_CODE as disabled", async () => {
+    const { db } = await fresh();
+    await addUser(db, "u1");
+    const one = await claimSetup(db, "u1", "1", { SETUP_CODE: "1" });
+    const short = await claimSetup(db, "u1", "short", { SETUP_CODE: "  short  " });
+    assert.deepEqual(one, { ok: false, reason: "disabled" });
+    assert.deepEqual(short, { ok: false, reason: "disabled" });
+    assert.equal(await roleOf(db, "u1"), "pending");
+    assert.equal(await isSetupClaimed(db), false);
+    assert.equal(await isSetupOpen(db, { SETUP_CODE: "1" }), false);
+    assert.equal(await isSetupOpen(db, { SETUP_CODE: "  short  " }), false);
+    assert.equal(await isSetupOpen(db, { SETUP_CODE: "12345678901" }), false);
+    assert.equal(await isSetupOpen(db, { SETUP_CODE: "123456789012" }), true);
+    const logged = await db.query<{ n: number }>(`select count(*)::int as n from setup_failures`);
+    assert.equal(Number(logged[0]?.n), 0);
+  });
+
+  it("pauses setup for the global cap and opens again after the hour", async () => {
+    const { db } = await fresh();
+    const start = new Date("2026-01-01T00:00:00.000Z");
+    const users = SETUP_GLOBAL_MAX_FAILURES / SETUP_MAX_FAILURES;
+    for (let u = 0; u < users; u += 1) {
+      const id = `g${u}`;
+      await addUser(db, id);
+      for (let n = 0; n < SETUP_MAX_FAILURES; n += 1) {
+        await claimSetup(db, id, "nope", ENV, start);
+      }
+    }
+    assert.equal(await isSetupOpen(db, ENV, start), false);
+    await addUser(db, "late");
+    const refused = await claimSetup(db, "late", CODE, ENV, start);
+    assert.equal(refused.ok, false);
+    if (!refused.ok) assert.equal(refused.reason, "limited");
+    assert.equal(await roleOf(db, "late"), "pending");
+    assert.equal(await isSetupClaimed(db), false);
+
+    const later = new Date(start.getTime() + 60 * 60 * 1000 + 1000);
+    assert.equal(await isSetupOpen(db, ENV, later), true);
+    const claimed = await claimSetup(db, "late", CODE, ENV, later);
+    assert.deepEqual(claimed, { ok: true });
+    assert.equal(await roleOf(db, "late"), "admin");
+    assert.equal(await isSetupClaimed(db), true);
+  });
+
+  it("refuses a claim when an admin already exists and the flag is still unclaimed", async () => {
+    const { db } = await fresh();
+    await addUser(db, "boss", "admin");
+    await db.query(`update setup_state set claimed = false, claimed_at = null where id = true`);
+    await addUser(db, "u2");
+    const result = await claimSetup(db, "u2", CODE, ENV);
+    assert.equal(result.ok, false);
+    assert.equal(await roleOf(db, "u2"), "pending");
+    assert.equal(await roleOf(db, "boss"), "admin");
+    assert.equal(await adminCount(db), 1);
+    assert.equal(await isSetupClaimed(db), false);
   });
 });

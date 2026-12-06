@@ -3,7 +3,7 @@ import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { Alert, Button, Field, fieldClass, PageIntro } from "@/components/ui";
-import { claimFirstAdmin, setupAvailability } from "@/lib/group/setup.server";
+import { claimFirstAdmin, setupAvailability } from "@/lib/group/setup-claim";
 
 export const Route = createFileRoute("/oppsett")({
   head: () => ({ meta: [{ title: "Førstegangsoppsett · Your Group" }] }),
@@ -34,7 +34,7 @@ function SetupPage() {
         window.location.href = "/ledelse";
         return;
       }
-      if (result.reason === "locked") {
+      if (result.reason === "locked" || result.reason === "limited") {
         setError("For mange forsøk. Prøv igjen senere.");
         setBusy(false);
         return;

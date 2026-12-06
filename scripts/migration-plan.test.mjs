@@ -71,6 +71,7 @@ test("the auth schema ships outside the globbed directory", () => {
     "0010_feed_levels.sql",
     "0011_push_current_role.sql",
     "0012_setup_state.sql",
+    "0013_setup_failures.sql",
   ];
   assert.deepEqual(
     pendingMigrations(readdirSync(migrationsDir), []),

@@ -1,9 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getSql, type Sql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
-import { claimSetup, isSetupOpen, type SetupDb } from "@/lib/group/setup";
 
-function asDb(sql: Sql): SetupDb {
+type Queryable = {
+  query<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<T[]>;
+};
+
+function asDb(sql: Queryable): Queryable {
   return {
     query(text, params) {
       return sql.query(text, params);
@@ -13,6 +15,8 @@ function asDb(sql: Sql): SetupDb {
 
 /** Whether the setup page should be offered. Does not reveal the code. */
 export const setupAvailability = createServerFn({ method: "GET" }).handler(async () => {
+  const { getSql } = await import("@/lib/db");
+  const { isSetupOpen } = await import("@/lib/group/setup");
   const sql = await getSql();
   return { open: await isSetupOpen(asDb(sql)) };
 });
@@ -27,6 +31,8 @@ export const claimFirstAdmin = createServerFn({ method: "POST" })
     return { code: code.trim().slice(0, 200) };
   })
   .handler(async ({ context, data }) => {
+    const { getSql } = await import("@/lib/db");
+    const { claimSetup } = await import("@/lib/group/setup");
     const sql = await getSql();
     return claimSetup(asDb(sql), context.userId, data.code);
   });

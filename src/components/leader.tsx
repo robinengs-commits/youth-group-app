@@ -5,7 +5,7 @@ import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { useMe } from "@/components/me";
 import { Button, LoadingBlock } from "@/components/ui";
 import { canEnter, canSee, type Perm } from "@/lib/group/access";
-import { setupAvailability } from "@/lib/group/setup.server";
+import { setupAvailability } from "@/lib/group/setup-claim";
 import type { Me } from "@/lib/group/types";
 
 const LINKS: { to: string; label: string; exact: boolean; perm: Perm }[] = [

@@ -73,10 +73,15 @@ the `profiles` table.
 The person who installs the app can become the first administrator by signing
 in and opening `/oppsett`. They enter a setup code that the installer chose
 and stored in the server-only environment variable `SETUP_CODE`. The code is
-never sent to the browser. If `SETUP_CODE` is unset or empty, setup is off.
+never sent to the browser. `SETUP_CODE` must be at least 12 characters after
+trimming. If it is unset, empty, or shorter than that, setup is off.
 
 Setup stays open only until that first administrator is claimed. After that,
 `/oppsett` stays closed, even if every administrator is later removed.
+
+Too many wrong codes lock that user for a while. Fifty wrong codes across all
+accounts in a rolling hour pause setup until those failures fall outside the
+hour. A claim is also refused if an administrator already exists.
 
 `GROUP_OWNER_IDS` and `node scripts/bootstrap-owner.mjs` remain the other way
 to promote a known account.
@@ -94,7 +99,7 @@ All variables are listed in `.env.example`. Never commit a real `.env`.
 | `GROK_AUTH_ISSUER`, `GROK_AUTH_CLIENT_ID`, `GROK_AUTH_CLIENT_SECRET` | Optional federated OIDC sign-in. |
 | `GROK_PREVIEW_CLIENT_SECRET` | Secret for the shared live-preview OAuth client. Only needed for hosted live previews. |
 | `GROUP_OWNER_IDS` | Comma-separated `provider:accountId` pairs promoted to admin by `scripts/bootstrap-owner.mjs`. |
-| `SETUP_CODE` | Server-only one-time code for the first administrator. Empty disables setup. |
+| `SETUP_CODE` | Server-only one-time code for the first administrator. At least 12 characters. Empty or shorter disables setup. |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Web push keys. Generated automatically when empty. |
 | `VAPID_SUBJECT` | Contact for push services, for example `mailto:admin@example.com`. |
 | `VITE_PUBLIC_HOSTNAME` | Public hostname, used for share cards and PWA metadata. |
