@@ -18,8 +18,9 @@ The user interface text is in Norwegian (bokmål).
 - **Calendar** (`/kalender`): upcoming events with details and RSVPs.
 - **Leader area** (`/ledelse`): manage the front page, news, events,
   resources (links and files), roles and access.
-- **Roles and access**: new accounts start as *pending*; admins approve them
-  and assign roles (for example helper, guide, leader, admin).
+- **Roles and access**: the first account becomes administrator. Later
+  accounts start as *pending* until an admin approves them and assigns a role
+  (for example helper, guide, leader, admin).
 - **Team chat** for signed-in leaders.
 - **Installable PWA with web push**: notifications when news is published or
   an open event is added.
@@ -61,10 +62,11 @@ npm run dev            # http://localhost:8080
 ```
 
 Without `DATABASE_URL` the app uses PGlite in memory and applies the
-migrations itself, including the sample content. Create an account on
-`/login`. To give an account admin rights, list it in `GROUP_OWNER_IDS` and run
-`node scripts/bootstrap-owner.mjs` against your database, or change the role in
-the `profiles` table.
+migrations itself, including the sample content. The first account created on
+`/login` becomes administrator. Later accounts stay pending until an admin
+approves them. To promote a specific account instead, list it in
+`GROUP_OWNER_IDS` and run `node scripts/bootstrap-owner.mjs` against your
+database, or change the role in the `profiles` table.
 
 ## Environment variables
 

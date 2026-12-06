@@ -1,5 +1,6 @@
 import { getSql } from "@/lib/db";
 import { canSee, normalizeAccess, type Perm } from "@/lib/group/access";
+import { promoteFirstAccount } from "@/lib/group/authz.server";
 import type { Me } from "@/lib/group/types";
 import { isRole } from "@/lib/group/validation";
 
@@ -13,7 +14,12 @@ export async function actor(userId: string): Promise<Me> {
   const rows = await db<{ role: string }>`
     select role from profiles where user_id = ${user.id}
   `;
-  const role = rows[0]?.role;
+  let role = rows[0]?.role;
+  if (role === "pending") {
+    await promoteFirstAccount(db);
+    const again = await db<{ role: string }>`select role from profiles where user_id = ${user.id}`;
+    role = again[0]?.role;
+  }
   if (!role || !isRole(role)) throw new Error("Fant ikke profilen");
   const access = await readAccess(db);
   return {

@@ -27,13 +27,29 @@ export function isOwnerAccount(providerId: string, accountId: string): boolean {
   );
 }
 
-/** Insert a pending profile if this user does not have one. Never changes a role. */
+/** Insert a profile if this user does not have one. Never downgrades a role. */
 export async function ensureProfile(user: { id: string; name: string; email: string }, sql?: Sql): Promise<void> {
   const db = sql ?? (await getSql());
   await db`
     insert into profiles (user_id, display_name, email, role)
     values (${user.id}, ${user.name}, ${user.email}, ${"pending"})
     on conflict (user_id) do nothing
+  `;
+  await promoteFirstAccount(db);
+}
+
+/** The earliest account becomes admin when the group has none yet. */
+export async function promoteFirstAccount(sql?: Sql): Promise<void> {
+  const db = sql ?? (await getSql());
+  await db`
+    update profiles
+    set role = 'admin'
+    where user_id = (
+      select user_id from profiles
+      order by created_at asc, user_id asc
+      limit 1
+    )
+    and not exists (select 1 from profiles where role = 'admin')
   `;
 }
 
