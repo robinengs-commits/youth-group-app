@@ -109,7 +109,3 @@ browser. Install it once with `npx playwright install chromium-headless-shell`.
    The same goes for the home-screen icon on iOS, which expects a PNG.
 3. Edit or remove the sample content in `migrations/0002_group.sql` before
    your first production deploy, or change it in the leader area afterwards.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
