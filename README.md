@@ -17,6 +17,10 @@ Build. A version of it is in real use for a church youth group in Bergen. The
 names, the place and the Thursday meeting in this sample are made up, so the
 template can be reused without copying that group.
 
+![Forsiden med eksempelinnholdet for Åkerblink](docs/front-page.png)
+
+*Forsiden slik den ser ut med eksempelinnholdet for Åkerblink.*
+
 ## Features
 
 - **Public front page** with a hero image, a short introduction, the next
