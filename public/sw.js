@@ -1,7 +1,7 @@
 self.addEventListener("push", (event) => {
   const data = event.data ? event.data.json() : {};
   event.waitUntil(
-    self.registration.showNotification(data.title || "Your Group", {
+    self.registration.showNotification(data.title || "Åkerblink", {
       body: data.body || "",
       icon: "/__grok/icon.svg",
       data: { url: data.url || "/" },

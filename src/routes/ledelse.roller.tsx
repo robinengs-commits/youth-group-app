@@ -8,7 +8,7 @@ import { type RoleSetup, type StaffRole } from "@/lib/group/access";
 import { saveRoleSetup } from "@/lib/group/people";
 
 export const Route = createFileRoute("/ledelse/roller")({
-  head: () => ({ meta: [{ title: "Roller · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Roller · Åkerblink" }] }),
   component: () => (
     <LeaderGate perm="people">
       <RolesPage />

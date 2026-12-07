@@ -36,19 +36,19 @@ export type HeroText = {
 export type Welcome = { kicker: string; title: string; body: string; hero: HeroText[] };
 
 export const DEFAULT_HERO: HeroText[] = [
-  { id: "script", text: "ditt slagord her", x: 6, y: 52, color: "#f7fbff", style: "script" },
-  { id: "title", text: "Your Group", x: 6, y: 64, color: "#f7fbff", style: "title" },
+  { id: "script", text: "Et sted å høre til", x: 6, y: 52, color: "#f7fbff", style: "script" },
+  { id: "title", text: "Åkerblink", x: 6, y: 64, color: "#f7fbff", style: "title" },
   {
     id: "lead",
-    text: "Et fellesskap for ungdom. Bytt ut denne teksten i Ledelse → Forside.",
+    text: "Åpent for ungdom 13–18 år. Torsdag kl. 18.00–20.30.",
     x: 6,
     y: 78,
     color: "#f7fbff",
     style: "text",
   },
-  { id: "age", text: "Alder X–Y", x: 6, y: 90, color: "#f7fbff", style: "chip" },
-  { id: "time", text: "Ukedag kl. 18.00", x: 28, y: 90, color: "#f7fbff", style: "chip" },
-  { id: "place", text: "Your Venue", x: 54, y: 90, color: "#f7fbff", style: "chip" },
+  { id: "age", text: "13–18 år", x: 6, y: 90, color: "#f7fbff", style: "chip" },
+  { id: "time", text: "Torsdag kl. 18.00", x: 28, y: 90, color: "#f7fbff", style: "chip" },
+  { id: "place", text: "Åkerblink-huset", x: 54, y: 90, color: "#f7fbff", style: "chip" },
 ];
 
 export type PublicEvent = {

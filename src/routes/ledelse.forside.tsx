@@ -10,7 +10,7 @@ import { deletePhoto, getHome, savePhoto, setHero, updateWelcome } from "@/lib/g
 import type { HeroStyle, HeroText, Photo, Welcome } from "@/lib/group/types";
 
 export const Route = createFileRoute("/ledelse/forside")({
-  head: () => ({ meta: [{ title: "Forside · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Forside · Åkerblink" }] }),
   component: () => (
     <LeaderGate perm="front">
       <FrontPage />

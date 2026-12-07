@@ -10,7 +10,7 @@ import { osloTodayISO, withOsloExpiry } from "@/lib/group/news-status";
 import type { Announcement } from "@/lib/group/types";
 
 export const Route = createFileRoute("/ledelse/nyheter")({
-  head: () => ({ meta: [{ title: "Kunngjøringer · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Kunngjøringer · Åkerblink" }] }),
   component: () => (
     <LeaderGate perm="news">
       <NewsAdmin />

@@ -89,8 +89,8 @@ export function Shell() {
               Y
             </span>
             <Link to="/" className="min-w-0">
-              <span className="block text-lg font-extrabold leading-none tracking-tight">Your Group</span>
-              <span className="font-script text-lg leading-none text-primary">ditt slagord her</span>
+              <span className="block text-lg font-extrabold leading-none tracking-tight">Åkerblink</span>
+              <span className="font-script text-lg leading-none text-primary">Et sted å høre til</span>
             </Link>
           </div>
           <div className="flex shrink-0 items-center gap-2">

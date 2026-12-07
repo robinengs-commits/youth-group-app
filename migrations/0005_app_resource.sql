@@ -1,6 +1,6 @@
 insert into resources (title, description, link, note, created_by)
 select
-  'Slik bruker du Your Group som app',
+  'Slik bruker du Åkerblink som app',
   'Legg siden på hjemskjermen og slå på varsler.',
   null,
   $note$iPhone
@@ -18,5 +18,5 @@ Android
 Varsler kommer når en nyhet publiseres, og når et åpent arrangement legges inn.$note$,
   'seed'
 where not exists (
-  select 1 from resources where title = 'Slik bruker du Your Group som app'
+  select 1 from resources where title = 'Slik bruker du Åkerblink som app'
 );

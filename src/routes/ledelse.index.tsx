@@ -8,7 +8,7 @@ import { leaderOverview } from "@/lib/group/people";
 import { canSee } from "@/lib/group/access";
 
 export const Route = createFileRoute("/ledelse/")({
-  head: () => ({ meta: [{ title: "Ledelse · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Ledelse · Åkerblink" }] }),
   component: OverviewPage,
 });
 

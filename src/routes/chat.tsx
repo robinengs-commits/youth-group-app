@@ -8,7 +8,7 @@ import { listMessages, sendMessage } from "@/lib/group/chat";
 import type { ChatMessage } from "@/lib/group/types";
 
 export const Route = createFileRoute("/chat")({
-  head: () => ({ meta: [{ title: "Chat · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Chat · Åkerblink" }] }),
   component: () => (
     <LeaderGate perm="chat">
       <ChatPage />

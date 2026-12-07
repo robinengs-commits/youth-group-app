@@ -9,7 +9,7 @@ import { listAnnouncements } from "@/lib/group/news";
 import { canSee, roleRank } from "@/lib/group/access";
 
 export const Route = createFileRoute("/nyheter")({
-  head: () => ({ meta: [{ title: "Nyheter · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Nyheter · Åkerblink" }] }),
   loader: () => listAnnouncements(),
   component: NewsPage,
 });
@@ -30,7 +30,7 @@ function NewsPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 md:py-8">
-      <PageIntro eyebrow="Your Group" title="Nyheter" />
+      <PageIntro eyebrow="Åkerblink" title="Nyheter" />
       {canEdit ? (
         <Link
           to="/ledelse/nyheter"

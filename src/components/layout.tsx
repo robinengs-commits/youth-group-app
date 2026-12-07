@@ -7,14 +7,14 @@ export function Page({ children, wide = false }: { children: React.ReactNode; wi
 export function SiteFooter() {
   return (
     <footer className="mt-12 border-t border-ink/10 pt-6 text-sm text-muted">
-      <p className="font-bold text-ink">Your Group · Your Organization</p>
+      <p className="font-bold text-ink">Åkerblink · Åkerblink nærmiljølag</p>
       <p className="mt-2 flex flex-wrap gap-4">
-        <a className="font-bold text-primary" href="https://example.com/" target="_blank" rel="noreferrer">
-          Your Organization
+        <a className="font-bold text-primary" href="https://akerblink.example.com/" target="_blank" rel="noreferrer">
+          Åkerblink nærmiljølag
         </a>
         <a
           className="font-bold text-primary"
-          href="https://example.com/social"
+          href="https://akerblink.example.com/social"
           target="_blank"
           rel="noreferrer"
         >

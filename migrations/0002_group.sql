@@ -90,9 +90,13 @@ create table if not exists messages (
 );
 
 insert into settings (key, value) values
-  ('kicker', 'Ukentlig samling · for ungdom'),
-  ('title', 'Velkommen til Your Group'),
-  ('body', 'Your Group er et fellesskap for ungdom. Bytt ut denne teksten med en kort presentasjon av gruppen deres, når dere møtes og hvem som er velkommen.')
+  ('kicker', 'Torsdag kl. 18.00 · 13–18 år'),
+  ('title', 'Velkommen til Åkerblink'),
+  ('body', $welcome$Åkerblink er et åpent fellesskap for ungdom mellom 13 og 18 år. Vi møtes hver torsdag kl. 18.00–20.30 i Åkerblink-huset, Tunveien 8 i Nygrend. Her er det spill, samtaler, aktiviteter og plass til å bare være sammen. Nye fjes er alltid velkomne — ta med en venn, eller kom innom alene.$welcome$),
+  (
+    'hero',
+    $hero$[{"id":"script","text":"Et sted å høre til","x":6,"y":52,"color":"#f7fbff","style":"script"},{"id":"title","text":"Åkerblink","x":6,"y":64,"color":"#f7fbff","style":"title"},{"id":"lead","text":"Åpent for ungdom 13–18 år. Torsdag kl. 18.00–20.30.","x":6,"y":78,"color":"#f7fbff","style":"text"},{"id":"age","text":"13–18 år","x":6,"y":90,"color":"#f7fbff","style":"chip"},{"id":"time","text":"Torsdag kl. 18.00","x":28,"y":90,"color":"#f7fbff","style":"chip"},{"id":"place","text":"Åkerblink-huset","x":54,"y":90,"color":"#f7fbff","style":"chip"}]$hero$
+  )
 on conflict (key) do nothing;
 
 insert into photos (src, caption, placement, sort_order, created_by) values
@@ -105,78 +109,103 @@ insert into photos (src, caption, placement, sort_order, created_by) values
 
 insert into announcements (title, body, posted_on, image, created_by) values
   (
-    'Vi sees neste uke',
-    'Eksempelnyhet: neste samling er tirsdag 12. januar kl. 18.00. Ledere kan redigere eller slette den under Ledelse → Kunngjøringer.',
-    '2027-01-04',
+    'Velkommen til nye',
+    $news$Åkerblink er et åpent fellesskap for ungdom mellom 13 og 18 år. Vi møtes hver torsdag i Åkerblink-huset. Er du ny, kan du komme denne torsdagen. Se kalenderen for tidspunktet. Ta gjerne med en venn, eller kom innom alene.$news$,
+    (timezone('Europe/Oslo', now()))::date + 5,
     '/photos/hero.svg',
     'seed'
   ),
   (
-    'Eksempel: sommeravslutning',
-    'Dette er en eksempelnyhet om et kommende arrangement. Bytt ut tekst, dato og bilde.',
-    '2027-01-04',
+    'Påmelding til spillkveld',
+    $news$Spillkvelden er åpen for alle mellom 13 og 18 år. Det blir brettspill og konsoller. Du trenger ikke melde deg på — bare møt opp. Se kalenderen for tid og sted.$news$,
+    (timezone('Europe/Oslo', now()))::date + 12,
+    '/photos/gallery-1.svg',
+    'seed'
+  ),
+  (
+    'Pizza og quiz',
+    $news$Vi samles til pizza og quiz i salen. Dere spiller i lag, og venner er velkomne med. Se kalenderen for tid og sted.$news$,
+    (timezone('Europe/Oslo', now()))::date + 19,
+    '/photos/gallery-2.svg',
+    'seed'
+  ),
+  (
+    'Sesongavslutningen nærmer seg',
+    $news$Sesongavslutningen står i kalenderen. Det blir mat og aktiviteter, og en litt større kveld enn vanlig. Mer informasjon kommer senere.$news$,
+    (timezone('Europe/Oslo', now()))::date + 45,
     '/photos/gallery-5.svg',
     'seed'
   );
 
 insert into events (title, starts_on, starts_at, ends_at, location, summary, details, image, created_by) values
   (
-    'Ukentlig samling',
-    '2027-01-12',
+    'Torsdagssamling',
+    (timezone('Europe/Oslo', now()))::date + 5,
     '18:00',
-    '21:00',
-    'Your Venue, Example Street 1',
-    'Eksempelarrangement: samling, aktiviteter og sosialt fellesskap.',
-    'Eksempel på detaljer kun for ledere. Bytt ut eller slett.',
+    '20:30',
+    'Åkerblink-huset, Tunveien 8, Nygrend',
+    'Vanlig torsdagssamling med spill, samtale og et kort program.',
+    $det$Sjekk at lokalet er åpent og at lysene virker.
+Sett frem stoler og de spillene som skal brukes.
+Ha en kort samling, og rydd før dere låser.$det$,
     '/photos/hero.svg',
     'seed'
   ),
   (
-    'Ukentlig samling',
-    '2027-01-19',
+    'Spillkveld',
+    (timezone('Europe/Oslo', now()))::date + 12,
     '18:00',
     '21:00',
-    'Your Venue, Example Street 1',
-    'Eksempelarrangement med aktiviteter.',
-    'Eksempel på detaljer kun for ledere.',
+    'Åkerblink-huset, Tunveien 8, Nygrend',
+    'Brettspill og konsoller. Stikk innom — ingen påmelding.',
+    $det$Sett frem brettspill og kontroller.
+Sjekk at skjerm og lyd virker.
+Rydd utstyr tilbake etter kvelden.$det$,
     '/photos/gallery-1.svg',
     'seed'
   ),
   (
-    'Ukentlig samling',
-    '2027-01-26',
+    'Pizza og quiz',
+    (timezone('Europe/Oslo', now()))::date + 19,
     '18:00',
-    '21:00',
-    'Your Venue, Example Street 1',
-    'Eksempelarrangement. Alle er velkommen.',
-    'Eksempel på detaljer kun for ledere.',
+    '20:30',
+    'Åkerblink-huset, Tunveien 8, Nygrend',
+    'Pizza i salen og quiz i lag.',
+    $det$Dekk bord i salen.
+Del inn i lag når folk har kommet.
+Rydd og kast restavfall før dere låser.$det$,
     '/photos/gallery-2.svg',
     'seed'
   ),
   (
-    'Eksempel: sommeravslutning',
-    '2027-06-15',
+    'Sesongavslutning',
+    (timezone('Europe/Oslo', now()))::date + 45,
     '17:00',
     '21:00',
-    'Your Venue, Example Street 1',
-    'Eksempel på et større arrangement.',
-    'Eksempel på detaljer kun for ledere. Påmeldte vises i RSVP-listen under.',
+    'Åkerblink-huset, Tunveien 8, Nygrend',
+    'En litt større kveld med mat og aktiviteter når sesongen er slutt.',
+    $det$Dekk til mat og aktiviteter i salen.
+Ha en enkel kjøreplan klar for kvelden.
+Rydd grundig før dere låser.$det$,
     '/photos/gallery-5.svg',
     'seed'
   );
 
 insert into resources (title, description, link, note, created_by) values
   (
-    'Eksempel: huskeliste for ledere',
-    'En kort eksempelliste for ledere. Bytt ut innholdet.',
+    'Huskeliste for kveldsvakter',
+    'Kort huskeliste for den som har kveldsvakt. Bytt ut med deres egne rutiner.',
     null,
-    'Skriv deres egne rutiner her.',
+    $note$Åpne lokalet og slå på lys.
+Sett frem stoler og spill.
+Ta imot de som kommer.
+Rydd, slå av lys og lås.$note$,
     'seed'
   ),
   (
-    'Your Organization',
-    'Lenke til organisasjonens nettside (eksempel).',
-    'https://example.com/',
+    'Åkerblink nærmiljølag',
+    'Lenke til nærmiljølagets nettside (eksempel).',
+    'https://akerblink.example.com/',
     '',
     'seed'
   );

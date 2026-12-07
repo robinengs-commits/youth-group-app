@@ -18,7 +18,7 @@ import {
 import type { ResourceAudience, ResourceItem } from "@/lib/group/types";
 
 export const Route = createFileRoute("/ledelse/ressurser")({
-  head: () => ({ meta: [{ title: "Ressurser · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Ressurser · Åkerblink" }] }),
   component: () => (
     <LeaderGate perm="resources">
       <ResourcesPage />

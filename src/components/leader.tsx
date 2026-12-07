@@ -69,7 +69,7 @@ function GuestPreview() {
   const { setPreview } = useMe();
   return (
     <div className="mx-auto max-w-xl px-4 py-10">
-      <p className="font-script text-3xl text-primary">ditt slagord her</p>
+      <p className="font-script text-3xl text-primary">Et sted å høre til</p>
       <h1 className="mt-1 text-3xl font-extrabold">Besøkende kommer ikke inn hit</h1>
       <p className="mt-3 text-muted">
         Dette er forhåndsvisning. En besøkende blir bedt om å logge inn, men den ekte innloggingen er fortsatt din.
@@ -84,7 +84,7 @@ function GuestPreview() {
 function WaitScreen({ me, blocked }: { me: Me; blocked: boolean }) {
   return (
     <div className="mx-auto max-w-xl px-4 py-10">
-      <p className="font-script text-3xl text-primary">ditt slagord her</p>
+      <p className="font-script text-3xl text-primary">Et sted å høre til</p>
       <h1 className="mt-1 text-3xl font-extrabold">{blocked ? "Ikke for denne rollen" : "Venter på godkjenning"}</h1>
       <p className="mt-3 text-muted">
         {blocked

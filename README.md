@@ -5,9 +5,17 @@ group's front page, news and calendar. Leaders sign in to a private area where
 they manage content, events, sign-ups, resources, roles and a team chat. The
 app can be installed on a phone's home screen and can send push notifications.
 
-Everything you see on a fresh install is placeholder content ("Your Group",
-example.com, sample events and placeholder images). Replace it with your own.
-The user interface text is in Norwegian (bokmål).
+A fresh install is filled with sample content for a fictional group called
+Åkerblink: a Thursday youth meeting at Åkerblink-huset in Nygrend. Swap that
+sample for your own group before you go live. The user interface text is in
+Norwegian (bokmål).
+
+## Background
+
+This repository is a generic version of a youth-group site built with Grok
+Build. A version of it is in real use for a church youth group in Bergen. The
+names, the place and the Thursday meeting in this sample are made up, so the
+template can be reused without copying that group.
 
 ## Features
 
@@ -100,12 +108,16 @@ browser. Install it once with `npx playwright install chromium-headless-shell`.
 
 ## Making it yours
 
-1. Change the name and texts: search for `Your Group`, `Your Organization`,
-   `Your Venue` and `example.com`.
+1. Change the name and texts. Search for `Åkerblink`, `Åkerblink nærmiljølag`,
+   `Åkerblink-huset`, `Tunveien 8, Nygrend`, `akerblink.example.com` and
+   `Et sted å høre til`. Do not do a blanket search for `example.com`: that
+   also hits `.env.example`, the web-push contact fallback and the auth tests,
+   which should stay as they are.
 2. Replace the placeholder SVG images in `public/photos/`, `public/og.svg`,
    `public/__grok/icon.svg` and `public/favicon.svg`. Many link previews
    (social networks, chat apps) do not render SVG share cards, so for a real
    deployment add a 1200×630 `public/og.jpg`; it takes priority over `og.svg`.
    The same goes for the home-screen icon on iOS, which expects a PNG.
-3. Edit or remove the sample content in `migrations/0002_group.sql` before
-   your first production deploy, or change it in the leader area afterwards.
+3. Sample content lives in `migrations/0002_group.sql` and
+   `migrations/0012_demo_content.sql`. Edit it before the first production
+   deploy, or change it later in the leader area.

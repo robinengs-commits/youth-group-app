@@ -5,7 +5,7 @@ import { MeProvider } from "@/components/me";
 import { Shell } from "@/components/shell";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Your Group";
+const APP_NAME = "Åkerblink";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       { title: APP_NAME },
       {
         name: "description",
-        content: "Your Group er et fellesskap for ungdom. Bytt ut denne teksten med deres egen beskrivelse.",
+        content: "Åkerblink er et fellesskap for ungdom 13–18 år. Vi møtes hver torsdag kl. 18.00–20.30 i Åkerblink-huset i Nygrend.",
       },
       { name: "theme-color", content: "#142033" },
     ],

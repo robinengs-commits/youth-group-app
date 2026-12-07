@@ -5,7 +5,7 @@ import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { Alert, Button, Field, fieldClass, PageIntro } from "@/components/ui";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Logg inn · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Logg inn · Åkerblink" }] }),
   component: LoginPage,
 });
 
@@ -68,7 +68,7 @@ function LoginPage() {
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-0 px-4 py-6 md:py-10 lg:grid-cols-2">
       <div className="overflow-hidden rounded-t-3xl bg-ink lg:rounded-l-3xl lg:rounded-tr-none">
-        <img src="/photos/hero.svg" alt="Your Group" className="h-56 w-full object-cover lg:h-full" />
+        <img src="/photos/hero.svg" alt="Åkerblink" className="h-56 w-full object-cover lg:h-full" />
       </div>
       <div className="rounded-b-3xl border border-ink/10 bg-card p-6 shadow-card lg:rounded-r-3xl lg:rounded-bl-none lg:border-l-0">
         <PageIntro title="Logg inn" />

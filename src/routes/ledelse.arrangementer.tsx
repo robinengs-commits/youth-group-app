@@ -11,7 +11,7 @@ import { deleteEvent, listLeaderEvents, saveEvent, setEventAudience } from "@/li
 import type { Audience, LeaderEvent } from "@/lib/group/types";
 
 export const Route = createFileRoute("/ledelse/arrangementer")({
-  head: () => ({ meta: [{ title: "Arrangementer · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Arrangementer · Åkerblink" }] }),
   component: () => (
     <LeaderGate perm="events">
       <EventsAdmin />
@@ -41,7 +41,7 @@ function blank(): FormState {
     startsOn: "",
     startsAt: "18:00",
     endsAt: "21:00",
-    location: "Your Venue, Example Street 1",
+    location: "Åkerblink-huset, Tunveien 8, Nygrend",
     summary: "",
     details: "",
     image: null,

@@ -8,7 +8,7 @@ import { listEvents } from "@/lib/group/events";
 import { canSee, roleRank } from "@/lib/group/access";
 
 export const Route = createFileRoute("/kalender/")({
-  head: () => ({ meta: [{ title: "Kalender · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Kalender · Åkerblink" }] }),
   loader: () => listEvents(),
   component: CalendarPage,
 });
@@ -31,7 +31,7 @@ function CalendarPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 md:py-8">
-      <PageIntro eyebrow="Your Group" title="Kalender" />
+      <PageIntro eyebrow="Åkerblink" title="Kalender" />
       {canEdit ? (
         <Link
           to="/ledelse/arrangementer"

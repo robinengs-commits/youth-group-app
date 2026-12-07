@@ -9,7 +9,7 @@ import { listPeople, setRole } from "@/lib/group/people";
 import type { Person, Role } from "@/lib/group/types";
 
 export const Route = createFileRoute("/ledelse/tilgang")({
-  head: () => ({ meta: [{ title: "Tilgang · Your Group" }] }),
+  head: () => ({ meta: [{ title: "Tilgang · Åkerblink" }] }),
   component: () => (
     <LeaderGate perm="people">
       <AccessPage />
